@@ -377,30 +377,7 @@ sec.appendChild(item);
 }
 return sec;
 }
-function buildAbout(){
-var sec=document.createElement('section');
-sec.className='sz-about-section';
-sec.setAttribute('role','region');
-sec.setAttribute('aria-label','About Syuen Zens Resources');
-sec.innerHTML='<h2 class="sz-about-title">About Syuen Zens Resources</h2>'+
-'<div class="sz-about-content">'+
-'<p>Founded in 2011, <strong>Syuen Zens Resources</strong> is an HRD Corp registered training provider based in Kuala Lumpur, Malaysia. We deliver <strong>80+ corporate training programmes</strong> across AI &amp; digital transformation, ESG &amp; governance, leadership, digital marketing, ISO compliance, personal branding, and sales — serving MNCs and PLCs.</p>'+
-'<p><strong>Founder &amp; CEO:</strong> Sharon Goh — serial entrepreneur with 28+ years in the technology industry. ICDM credential holder, Women In Tech advocate, international speaker, certified &amp; accredited trainer, startup mentor, and business transformation advisor.</p>'+
-'<div class="sz-about-badges"><span class="sz-about-badge">HRD Corp Registered</span><span class="sz-about-badge">ICDM Member</span><span class="sz-about-badge">Est. 2011</span><span class="sz-about-badge">80+ Programmes</span><span class="sz-about-badge">MNCs &amp; PLCs</span></div>'+
-'</div>';
-return sec;
-}
-function buildNap(){
-var sec=document.createElement('div');
-sec.className='sz-nap-section';
-sec.innerHTML='<div class="sz-nap-content" itemscope itemtype="https://schema.org/LocalBusiness">'+
-'<span itemprop="name">Syuen Zens Resources (002021788-K)</span>'+
-'<span itemprop="address">A-1-7, Tulin 28, Jalan Riang Ria 8, Kuala Lumpur, Malaysia</span>'+
-'<span>Tel: <a href="tel:+60123769198" itemprop="telephone">+6012-376 9198</a></span>'+
-'<span>Email: <a href="mailto:info@syuenzens.com" itemprop="email">info@syuenzens.com</a></span>'+
-'</div>';
-return sec;
-}
+
 function inject(){
 if(injecting)return false;
 injecting=true;
@@ -409,28 +386,38 @@ var footer=document.querySelector('.gr-footer');
 if(!footer){injecting=false;return false;}
 var links=footer.querySelector('.gr-footer-links');
 var copyright=footer.querySelector('.gr-copyright');
-if(!document.querySelector('.sz-about-section')){
-var about=buildAbout();
-if(links){footer.insertBefore(about,links);}else if(copyright){footer.insertBefore(about,copyright);}else{footer.appendChild(about);}
-}
 if(!document.querySelector('.sz-faq-section')){
 var faq=buildFaq();
-var aboutEl=document.querySelector('.sz-about-section');
-if(aboutEl&&aboutEl.nextSibling){footer.insertBefore(faq,aboutEl.nextSibling);}
-else if(links){footer.insertBefore(faq,links);}else{footer.appendChild(faq);}
+if(links){footer.insertBefore(faq,links);}else if(copyright){footer.insertBefore(faq,copyright);}else{footer.appendChild(faq);}
 }
-if(!document.querySelector('.sz-nap-section')){
-var nap=buildNap();
-copyright=footer.querySelector('.gr-copyright');
-if(copyright){footer.insertBefore(nap,copyright);}else{footer.appendChild(nap);}
+if(!document.querySelector('.sz-faq-link')){
+var allA=footer.querySelectorAll('a');
+for(var i=0;i<allA.length;i++){
+if(allA[i].textContent.trim()==='Contact us'){
+var fl=document.createElement('a');
+fl.className='sz-faq-link';
+fl.href='#faq';
+fl.textContent='FAQ';
+fl.addEventListener('click',function(e){
+e.preventDefault();
+var s=document.querySelector('.sz-faq-section');
+if(s){var v=s.style.display==='block';s.style.display=v?'none':'block';if(!v)s.scrollIntoView({behavior:'smooth',block:'start'});}
+});
+var par=allA[i].parentNode;
+par.insertBefore(fl,allA[i]);
+par.insertBefore(document.createTextNode(' · '),allA[i]);
+break;
 }
+}
+}
+var chs=footer.children;for(var j=0;j<chs.length;j++){if(chs[j].nodeType===1&&chs[j].textContent.indexOf('002021788-K')!==-1&&!chs[j].classList.contains('sz-faq-section')&&!chs[j].classList.contains('gr-footer-links')&&!chs[j].classList.contains('gr-copyright')){chs[j].style.display='none';}}
 injecting=false;return true;
 }catch(e){injecting=false;return false;}
 }
 function startObserver(){
 var root=document.getElementById('root');
 if(!root)return;
-var mo=new MutationObserver(function(){if(!document.querySelector('.sz-about-section')||!document.querySelector('.sz-faq-section')||!document.querySelector('.sz-nap-section')){inject();}});
+var mo=new MutationObserver(function(){if(!document.querySelector('.sz-faq-section')||!document.querySelector('.sz-faq-link')){inject();}});
 mo.observe(root,{childList:true,subtree:true});
 }
 function init(){
