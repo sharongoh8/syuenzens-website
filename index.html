@@ -276,13 +276,6 @@
 </script>
 
 <style>
-/* FAQ Section */
-.sz-faq-section{max-width:720px;margin:2.5rem auto 1.5rem;padding:0 1.25rem}.sz-faq-heading{font-family:var(--gr-serif,Georgia,serif);font-size:1.6rem;text-align:center;color:#c9a84c;margin-bottom:1.2rem;letter-spacing:.02em}.sz-faq-item{border-bottom:1px solid rgba(201,168,76,.25);overflow:hidden}.sz-faq-item:last-child{border-bottom:none}.sz-faq-q{display:flex;justify-content:space-between;align-items:center;width:100%;padding:.9rem 0;background:none;border:none;cursor:pointer;font-family:var(--gr-sans,system-ui,sans-serif);font-size:.95rem;font-weight:600;color:#f2ecdd;text-align:left;line-height:1.4;gap:.75rem;transition:color .2s}.sz-faq-q:hover{color:#c9a84c}.sz-faq-arrow{flex-shrink:0;font-size:.85rem;color:#c9a84c;transition:transform .3s ease}.sz-faq-item.open .sz-faq-arrow{transform:rotate(180deg)}.sz-faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0 0}.sz-faq-item.open .sz-faq-a{max-height:500px;padding:0 0 .9rem}.sz-faq-a p{font-family:var(--gr-sans,system-ui,sans-serif);font-size:.88rem;color:#d4cfc4;line-height:1.65;margin:0}
-.sz-faq-a p a{color:#c9a84c;text-decoration:underline}.sz-faq-a p a:hover{color:#f2ecdd}
-/* Light mode */
-.gr.is-lit .sz-faq-heading{color:#8b6914}.gr.is-lit .sz-faq-q{color:#1a1a18}.gr.is-lit .sz-faq-q:hover{color:#8b6914}.gr.is-lit .sz-faq-arrow{color:#8b6914}.gr.is-lit .sz-faq-a p{color:#3a3832}.gr.is-lit .sz-faq-item{border-bottom-color:rgba(139,105,20,.2)}
-/* Mobile */
-@media(max-width:480px){.sz-faq-heading{font-size:1.3rem}.sz-faq-q{font-size:.88rem;padding:.75rem 0}.sz-faq-a p{font-size:.82rem}}
 /* About Section */
 .sz-about-section{max-width:720px;margin:2.5rem auto 1rem;padding:0 1.25rem}.sz-about-title{font-family:var(--gr-serif,Georgia,serif);font-size:1.6rem;text-align:center;color:#c9a84c;margin-bottom:1rem;letter-spacing:.02em}.sz-about-content{font-family:var(--gr-sans,system-ui,sans-serif);font-size:.9rem;color:#d4cfc4;line-height:1.7}.sz-about-content p{margin:0 0 .7rem}.sz-about-content strong{color:#f2ecdd}.sz-about-badges{display:flex;flex-wrap:wrap;gap:.5rem;justify-content:center;margin-top:1rem}.sz-about-badge{display:inline-block;padding:.35rem .75rem;border:1px solid rgba(201,168,76,.4);border-radius:2rem;font-size:.78rem;color:#c9a84c;letter-spacing:.02em}
 .gr.is-lit .sz-about-title{color:#8b6914}.gr.is-lit .sz-about-content{color:#3a3832}.gr.is-lit .sz-about-content strong{color:#1a1a18}.gr.is-lit .sz-about-badge{color:#8b6914;border-color:rgba(139,105,20,.35)}
@@ -324,85 +317,21 @@
 <div id="root"></div>
 <script>
 (function(){
-var faqs=[
-{q:"Who is Syuen Zens Resources and what training do you offer?",a:"Syuen Zens Resources is an HRD Corp registered training provider founded in 2011, based in Kuala Lumpur, Malaysia. We specialise in corporate upskilling with 80+ training programmes across seven categories: AI and Digital Transformation, ESG and Governance, Leadership and People Management, Modernised Digital Marketing, ISO Compliance and Safety, Personal Branding and Etiquette, and Sales and Debt Collection. We serve multinational corporations (MNCs), public listed companies (PLCs), SMEs, and government-linked agencies."},
-{q:"Are Syuen Zens training programmes HRD Corp claimable?",a:"Yes. Syuen Zens Resources is a registered training provider with HRD Corp (Human Resources Development Corporation). Employers registered with HRD Corp can claim training fees under the SBL-KHAS (Skim Bantuan Latihan Khas) scheme via the e-TRiS portal using their training levy balance."},
-{q:"How does the HRD Corp training grant claim process work?",a:"Employers registered with HRD Corp submit a training grant application through the e-TRiS portal at least 14 days before the training date. Once approved, the employer pays the training fee and claims reimbursement from their HRD Corp levy balance after the programme is completed. Claimable amounts follow the Allowable Cost Matrix (ACM) published by HRD Corp."},
-{q:"What AI training programmes does Syuen Zens offer in Malaysia?",a:"We offer AI Adoption for Enterprise, AI Agent Building for Better Work Optimisation, Content Creation Automation with AI Tools, Data Analytics and Data-Driven Decision Making, and Cybersecurity Awareness and Scam Prevention. All programmes are HRD Corp claimable and designed for corporate teams at every level."},
-{q:"Do you offer ESG reporting and sustainability training in Malaysia?",a:"Yes. Our ESG and governance programmes cover Sustainability and Carbon Tax Preparation and ESG Reporting aligned with Bursa Malaysia requirements, Data Protection Officer and PDPA compliance, MACC Section 17A anti-corruption, Anti-Money Laundering, E-Invoicing readiness, and the National Sustainability Reporting Framework (NSRF)."},
-{q:"What leadership and people management training do you provide?",a:"Our leadership programmes include Leadership in the AI Era, Negotiation and Influencing Skills, Crisis Leadership and Business Continuity, Change Management, and Strategic Thinking and Decision Making. Each programme blends real-world case studies with practical frameworks for immediate workplace application."},
-{q:"Do you offer digital marketing training in Malaysia?",a:"Yes. Our Modernised Digital Marketing programmes cover TikTok and XiaoHongShu marketing, LinkedIn strategy for B2B, Key Opinion Leader (KOL) development, search engine optimisation (SEO), livestream selling, and AI-powered content automation. All programmes are HRD Corp claimable."},
-{q:"What is the difference between in-house training and public training?",a:"In-house training is customised for your organisation and delivered exclusively to your team at your premises or our venue. Public training is open-enrolment where individuals from different companies attend scheduled sessions. Both formats are HRD Corp claimable. Contact us to discuss which option suits your needs."},
-{q:"Do you offer Personal Branding and Business Etiquette training?",a:"Yes. Our programmes cover digital personal branding, professional dining etiquette, executive appearance and grooming, and frontliner customer service skills. These are designed for professionals who represent their organisations at every touchpoint."},
-{q:"Do you provide Data Protection Officer (DPO) and PDPA training?",a:"Yes. Our Data Protection Officer programme covers the Personal Data Protection Act 2010 (PDPA), the role and responsibilities of a DPO, data breach notification procedures, and compliance frameworks for Malaysian organisations. This programme is HRD Corp claimable."},
-{q:"Do you provide consulting services beyond training?",a:"Yes. Beyond training, we offer ESG advisory and sustainability report writing, modern digital marketing services including AI avatar creation and automation, and business transformation consulting. Contact us to discuss how we can support your organisation."},
-{q:"Do you have a physical training venue in Kuala Lumpur?",a:"Yes. Our training venue is located at A-1-7, Block A, Jalan Tulin 28, Tulin 28, Taman Sri Serdang, 43300 Seri Kembangan, Selangor. It seats 14 participants in classroom setup or 20 in open-hall arrangement. We also conduct on-site training at your premises and offer virtual delivery options."},
-{q:"How do I enquire about or book a training programme?",a:"You can reach us via WhatsApp at +6012-376 9198, email info@syuenzens.com, or submit an enquiry through the contact form on our website. For HRD Corp claimable programmes, we recommend contacting us at least 14 days before your preferred training date to allow time for grant application processing."},
-{q:"What makes Syuen Zens different from other training providers in Malaysia?",a:"All our trainers are not ordinary trainers — they are real industry players, bringing real-life experience to training. Programmes are practical, not theoretical — built around real case studies and delivered in English, Malay, or Mandarin to suit your team. With 80+ programmes and 28+ years of tech industry leadership, we offer breadth and depth that few providers match."},
-{q:"Where can I check the HRD Corp claim matrix and grant details?",a:"You can download the full Allowable Cost Matrix (ACM) guidebook from the HRD Corp support centre at <a href='https://supportcentre.hrdcorp.gov.my/portal/en/kb/articles/guidebook-allowab' target='_blank' rel='noopener noreferrer'>https://supportcentre.hrdcorp.gov.my/portal/en/kb/articles/guidebook-allowab</a>. For general information about HRD Corp grants and levy, visit <a href='https://www.hrdcorp.gov.my' target='_blank' rel='noopener noreferrer'>www.hrdcorp.gov.my</a>."}
-];
 var injecting=false;
-function buildFaq(){
-var sec=document.createElement('div');
-sec.className='sz-faq-section';
-sec.setAttribute('role','region');
-sec.setAttribute('aria-label','Frequently Asked Questions');
-var h=document.createElement('h2');
-h.className='sz-faq-heading';
-h.textContent='Frequently Asked Questions';
-sec.appendChild(h);
-for(var i=0;i<faqs.length;i++){
-var item=document.createElement('div');
-item.className='sz-faq-item';
-var btn=document.createElement('button');
-btn.className='sz-faq-q';
-btn.setAttribute('aria-expanded','false');
-var span=document.createElement('span');
-span.textContent=faqs[i].q;
-var arrow=document.createElement('span');
-arrow.className='sz-faq-arrow';
-arrow.textContent='▼';
-btn.appendChild(span);
-btn.appendChild(arrow);
-var ans=document.createElement('div');
-ans.className='sz-faq-a';
-ans.setAttribute('role','region');
-var p=document.createElement('p');
-p.innerHTML=faqs[i].a;
-ans.appendChild(p);
-(function(b,it){b.addEventListener('click',function(){var open=it.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');});})(btn,item);
-item.appendChild(btn);
-item.appendChild(ans);
-sec.appendChild(item);
-}
-return sec;
-}
-
 function inject(){
 if(injecting)return false;
 injecting=true;
 try{
 var footer=document.querySelector('.gr-footer');
 if(!footer){injecting=false;return false;}
-var links=footer.querySelector('.gr-footer-links');
-var copyright=footer.querySelector('.gr-copyright');
-if(!document.querySelector('.sz-faq-section')){
-var faq=buildFaq();
-if(links){footer.insertBefore(faq,links);}else if(copyright){footer.insertBefore(faq,copyright);}else{footer.appendChild(faq);}
-}
 if(!document.querySelector('.sz-faq-link')){
 var allA=footer.querySelectorAll('a');
 for(var i=0;i<allA.length;i++){
 if(allA[i].textContent.trim()==='Contact us'){
 var fl=document.createElement('a');
 fl.className='sz-faq-link';
-fl.href='#faq';
+fl.href='/faq';
 fl.textContent='FAQ';
-fl.addEventListener('click',function(e){
-e.preventDefault();
-var s=document.querySelector('.sz-faq-section');
-if(s){var v=s.style.display==='block';s.style.display=v?'none':'block';if(!v)s.scrollIntoView({behavior:'smooth',block:'start'});}
-});
 var par=allA[i].parentNode;
 par.insertBefore(fl,allA[i]);
 par.insertBefore(document.createTextNode(' · '),allA[i]);
@@ -410,14 +339,14 @@ break;
 }
 }
 }
-var chs=footer.children;for(var j=0;j<chs.length;j++){if(chs[j].nodeType===1&&chs[j].textContent.indexOf('002021788-K')!==-1&&!chs[j].classList.contains('sz-faq-section')&&!chs[j].classList.contains('gr-footer-links')&&!chs[j].classList.contains('gr-copyright')){chs[j].style.display='none';}}
+var chs=footer.children;for(var j=0;j<chs.length;j++){if(chs[j].nodeType===1&&chs[j].textContent.indexOf('002021788-K')!==-1&&!chs[j].classList.contains('gr-footer-links')&&!chs[j].classList.contains('gr-copyright')){chs[j].style.display='none';}}
 injecting=false;return true;
 }catch(e){injecting=false;return false;}
 }
 function startObserver(){
 var root=document.getElementById('root');
 if(!root)return;
-var mo=new MutationObserver(function(){if(!document.querySelector('.sz-faq-section')||!document.querySelector('.sz-faq-link')){inject();}});
+var mo=new MutationObserver(function(){if(!document.querySelector('.sz-faq-link')){inject();}});
 mo.observe(root,{childList:true,subtree:true});
 }
 function init(){
