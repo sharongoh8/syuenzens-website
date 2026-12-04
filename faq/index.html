@@ -177,22 +177,107 @@
 </script>
 
 <style>
-body{font-family:system-ui,-apple-system,sans-serif;margin:0;padding:0;background:#0a0a0a;color:#e0e0e0}
-.redir{max-width:600px;margin:60px auto;padding:20px;text-align:center}
-.redir h1{font-size:1.4rem;color:#c8a86e;margin-bottom:12px}
-.redir p{color:#aaa;margin-bottom:20px}
-.redir a{color:#c8a86e;text-decoration:none;border:1px solid #c8a86e;padding:10px 24px;border-radius:6px;display:inline-block}
-.redir a:hover{background:#c8a86e;color:#0a0a0a}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#0d0d0b;color:#f2ecdd;font-family:system-ui,-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;min-height:100vh;line-height:1.6}
+a{color:#c9a84c;text-decoration:none;transition:color .2s}
+a:hover{color:#e0c060}
+
+/* Header */
+.faq-header{text-align:center;padding:2.5rem 1.25rem 1.5rem;border-bottom:1px solid rgba(201,168,76,.15)}
+.faq-header .back-link{display:inline-flex;align-items:center;gap:.4rem;font-size:.85rem;color:#c9a84c;margin-bottom:1rem;opacity:.8;transition:opacity .2s}
+.faq-header .back-link:hover{opacity:1}
+.faq-header h1{font-family:Georgia,'Times New Roman',serif;font-size:2rem;color:#c9a84c;letter-spacing:.03em;margin-bottom:.5rem}
+.faq-header p.subtitle{font-size:.95rem;color:#a8a498;max-width:580px;margin:0 auto}
+
+/* FAQ Container */
+.faq-container{max-width:760px;margin:0 auto;padding:1.5rem 1.25rem 3rem}
+
+/* FAQ Items */
+.faq-item{border-bottom:1px solid rgba(201,168,76,.2);overflow:hidden}
+.faq-item:last-child{border-bottom:none}
+.faq-q{display:flex;justify-content:space-between;align-items:center;width:100%;padding:1rem 0;background:none;border:none;cursor:pointer;font-family:system-ui,sans-serif;font-size:.95rem;font-weight:600;color:#f2ecdd;text-align:left;line-height:1.45;gap:.75rem;transition:color .2s}
+.faq-q:hover{color:#c9a84c}
+.faq-arrow{flex-shrink:0;font-size:.85rem;color:#c9a84c;transition:transform .3s ease}
+.faq-item.open .faq-arrow{transform:rotate(180deg)}
+.faq-a{max-height:0;overflow:hidden;transition:max-height .35s ease,padding .35s ease;padding:0}
+.faq-item.open .faq-a{max-height:600px;padding:0 0 1rem}
+.faq-a p{font-size:.88rem;color:#d4cfc4;line-height:1.7;margin:0}
+.faq-a a{color:#c9a84c;text-decoration:underline;text-underline-offset:2px}
+.faq-a a:hover{color:#e0c060}
+
+/* Footer */
+.faq-footer{text-align:center;padding:2rem 1.25rem;border-top:1px solid rgba(201,168,76,.1);font-size:.82rem;color:#6b6960}
+.faq-footer a{color:#c9a84c}
+
+/* Mobile */
+@media(max-width:480px){
+.faq-header h1{font-size:1.5rem}
+.faq-q{font-size:.88rem;padding:.85rem 0}
+.faq-a p{font-size:.82rem}
+}
 </style>
 </head>
 <body>
-<div class="redir">
-<h1>Frequently Asked Questions</h1>
-<p>Find answers about our HRD Corp claimable training, AI programmes, ESG reporting, digital marketing courses, and more.</p>
-<a href="https://www.syuenzens.com/">View Full Site &amp; FAQ Section</a>
+
+<div class="faq-header">
+  <a href="/" class="back-link">&#8592; Back to Home</a>
+  <h1>Frequently Asked Questions</h1>
+  <p class="subtitle">Everything you need to know about our HRD Corp claimable training programmes, grant process, and services.</p>
 </div>
+
+<div class="faq-container" id="faq-list"></div>
+
+<div class="faq-footer">
+  <p>&copy; 2025 Syuen Zens Resources (201103053482). All rights reserved.</p>
+  <p style="margin-top:.5rem"><a href="/">Home</a> &middot; <a href="/privacy-policy">Privacy Policy</a> &middot; <a href="https://wa.me/60123769198" target="_blank" rel="noopener noreferrer">WhatsApp Us</a></p>
+</div>
+
 <script>
-if(typeof window!=='undefined'){window.location.replace('https://www.syuenzens.com/#faq');}
+(function(){
+var faqs=[
+{q:"Who is Syuen Zens Resources and what training do you offer?",a:"Syuen Zens Resources is an HRD Corp registered training provider founded in 2011, based in Kuala Lumpur, Malaysia. We specialise in corporate upskilling with 80+ training programmes across seven categories: AI and Digital Transformation, ESG and Governance, Leadership and People Management, Modernised Digital Marketing, ISO Compliance and Safety, Personal Branding and Etiquette, and Sales and Debt Collection. We serve multinational corporations (MNCs), public listed companies (PLCs), SMEs, and government-linked agencies."},
+{q:"Are Syuen Zens training programmes HRD Corp claimable?",a:"Yes. Syuen Zens Resources is a registered training provider with HRD Corp (Human Resources Development Corporation). Employers registered with HRD Corp can claim training fees under the SBL-KHAS (Skim Bantuan Latihan Khas) scheme via the e-TRiS portal using their training levy balance."},
+{q:"How does the HRD Corp training grant claim process work?",a:"Employers registered with HRD Corp submit a training grant application through the e-TRiS portal at least 14 days before the training date. Once approved, the employer pays the training fee and claims reimbursement from their HRD Corp levy balance after the programme is completed. Claimable amounts follow the Allowable Cost Matrix (ACM) published by HRD Corp."},
+{q:"What AI training programmes does Syuen Zens offer in Malaysia?",a:"We offer AI Adoption for Enterprise, AI Agent Building for Better Work Optimisation, Content Creation Automation with AI Tools, Data Analytics and Data-Driven Decision Making, and Cybersecurity Awareness and Scam Prevention. All programmes are HRD Corp claimable and designed for corporate teams at every level."},
+{q:"Do you offer ESG reporting and sustainability training in Malaysia?",a:"Yes. Our ESG and governance programmes cover Sustainability and Carbon Tax Preparation and ESG Reporting aligned with Bursa Malaysia requirements, Data Protection Officer and PDPA compliance, MACC Section 17A anti-corruption, Anti-Money Laundering, E-Invoicing readiness, and the National Sustainability Reporting Framework (NSRF)."},
+{q:"What leadership and people management training do you provide?",a:"Our leadership programmes include Leadership in the AI Era, Negotiation and Influencing Skills, Crisis Leadership and Business Continuity, Change Management, and Strategic Thinking and Decision Making. Each programme blends real-world case studies with practical frameworks for immediate workplace application."},
+{q:"Do you offer digital marketing training in Malaysia?",a:"Yes. Our Modernised Digital Marketing programmes cover TikTok and XiaoHongShu marketing, LinkedIn strategy for B2B, Key Opinion Leader (KOL) development, search engine optimisation (SEO), livestream selling, and AI-powered content automation. All programmes are HRD Corp claimable."},
+{q:"What is the difference between in-house training and public training?",a:"In-house training is customised for your organisation and delivered exclusively to your team at your premises or our venue. Public training is open-enrolment where individuals from different companies attend scheduled sessions. Both formats are HRD Corp claimable. Contact us to discuss which option suits your needs."},
+{q:"Do you offer Personal Branding and Business Etiquette training?",a:"Yes. Our programmes cover digital personal branding, professional dining etiquette, executive appearance and grooming, and frontliner customer service skills. These are designed for professionals who represent their organisations at every touchpoint."},
+{q:"Do you provide Data Protection Officer (DPO) and PDPA training?",a:"Yes. Our Data Protection Officer programme covers the Personal Data Protection Act 2010 (PDPA), the role and responsibilities of a DPO, data breach notification procedures, and compliance frameworks for Malaysian organisations. This programme is HRD Corp claimable."},
+{q:"Do you provide consulting services beyond training?",a:"Yes. Beyond training, we offer ESG advisory and sustainability report writing, modern digital marketing services including AI avatar creation and automation, and business transformation consulting. Contact us to discuss how we can support your organisation."},
+{q:"Do you have a physical training venue in Kuala Lumpur?",a:"Yes. Our training venue is located at A-1-7, Block A, Jalan Tulin 28, Tulin 28, Taman Sri Serdang, 43300 Seri Kembangan, Selangor. It seats 14 participants in classroom setup or 20 in open-hall arrangement. We also conduct on-site training at your premises and offer virtual delivery options."},
+{q:"How do I enquire about or book a training programme?",a:"You can reach us via WhatsApp at +6012-376 9198, email info@syuenzens.com, or submit an enquiry through the contact form on our website. For HRD Corp claimable programmes, we recommend contacting us at least 14 days before your preferred training date to allow time for grant application processing."},
+{q:"What makes Syuen Zens different from other training providers in Malaysia?",a:"All our trainers are not ordinary trainers — they are real industry players, bringing real-life experience to training. Programmes are practical, not theoretical — built around real case studies and delivered in English, Malay, or Mandarin to suit your team. With 80+ programmes and 28+ years of tech industry leadership, we offer breadth and depth that few providers match."},
+{q:"Where can I check the HRD Corp claim matrix and grant details?",a:"You can download the full Allowable Cost Matrix (ACM) guidebook from the HRD Corp support centre at <a href='https://supportcentre.hrdcorp.gov.my/portal/en/kb/articles/guidebook-allowab' target='_blank' rel='noopener noreferrer'>https://supportcentre.hrdcorp.gov.my/portal/en/kb/articles/guidebook-allowab</a>. For general information about HRD Corp grants and levy, visit <a href='https://www.hrdcorp.gov.my' target='_blank' rel='noopener noreferrer'>www.hrdcorp.gov.my</a>."}
+];
+
+var container=document.getElementById('faq-list');
+for(var i=0;i<faqs.length;i++){
+var item=document.createElement('div');
+item.className='faq-item';
+var btn=document.createElement('button');
+btn.className='faq-q';
+btn.setAttribute('aria-expanded','false');
+var span=document.createElement('span');
+span.textContent=faqs[i].q;
+var arrow=document.createElement('span');
+arrow.className='faq-arrow';
+arrow.textContent='▼';
+btn.appendChild(span);
+btn.appendChild(arrow);
+var ans=document.createElement('div');
+ans.className='faq-a';
+ans.setAttribute('role','region');
+var p=document.createElement('p');
+p.innerHTML=faqs[i].a;
+ans.appendChild(p);
+(function(b,it){b.addEventListener('click',function(){var open=it.classList.toggle('open');b.setAttribute('aria-expanded',open?'true':'false');});})(btn,item);
+item.appendChild(btn);
+item.appendChild(ans);
+container.appendChild(item);
+}
+})();
 </script>
 </body>
 </html>
